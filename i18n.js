@@ -33,7 +33,7 @@
   };
   const LANGS = ['en', 'tr', 'fr'];
   let lang;
-  try { lang = localStorage.getItem('ardiye-lang'); } catch (e) {}
+  try { lang = localStorage.getItem('ardiye-language'); } catch (e) {}
   if (!LANGS.includes(lang)) lang = 'en';
   const apply = l => {
     lang = l;
@@ -42,7 +42,7 @@
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'));
   };
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
-    try { localStorage.setItem('ardiye-lang', b.dataset.lang); } catch (e) {}
+    try { localStorage.setItem('ardiye-language', b.dataset.lang); } catch (e) {}
     apply(b.dataset.lang);
   }));
   apply(lang);
